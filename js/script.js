@@ -92,11 +92,11 @@ function splitloot()
         }
         splitMessage.innerHTML = "";
         total.innerHTML = totalvalue.toFixed(2);
-        lootPerMember.innerHTML = (totalValue / party).toFixed(2);
+        lootPerMember.innerHTML = (totalValue / members).toFixed(2);
 
 
 
     }
-};
+}
 addLootButton.addEventListener("click", addLoot)
 splitButton.addEventListener("click", splitloot)
