@@ -1,6 +1,6 @@
 const loot = []
 
-const partyMembers = document.getElementById("partymembers");
+const partyMembers = document.getElementById("partyMembers");
 
 const lootName = document.getElementById("LootName");
 
