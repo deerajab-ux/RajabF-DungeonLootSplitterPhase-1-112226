@@ -8,7 +8,11 @@ const lootNumber = document.getElementById("lootValue");
 
 const addLootButton = document.getElementById("addlootButton");
 
+const splitButton = document.getElementById("splitButton")
+
 const validationMessage = document.getElementById("validationMessage");
+
+const splitMessage = document.getElementById("splitMessage")
 
 const list = document.getElementById("list");
 
@@ -39,7 +43,7 @@ function addLoot()
     lootNumber.value = "";
     renderLoot();
     }
-};
+}
 
 function renderLoot()
 {
@@ -56,5 +60,40 @@ function renderLoot()
     list.innerHTML = lootList;
     
 }
+function splitloot()
+{
+    const party = numbers(partyMember.value)
+    let totalvalue = 0;
+    
 
+    if (partyMembers.value === "" || isnan(party) )
+    {
+        splitMessage.innerHTML = "you need to enter a number of party members";
+    }
+    else if (!Number.isInteger(members))
+    {
+        splitMessage.innerHTML = "you need to enter a whole number";
+    }
+    else if (members < 1)
+    {
+        splitMessage.innerHTML = "Must be atleast more then 1 partymember";
+    }
+    else if (loot.length == 0)
+    {
+        splitMessage.innerHTML = "You must add loot to split it for the party"
+    }
+    else 
+    { 
+        for (let i = 0; i < loot.length; i++)
+        {
+            totalValue += loot[i].value;
+        }
+        splitMessage.innerHTML = "";
+        lootPerMember.innerHTML = (totalValue / party).toFixed(2);
+
+
+
+    }
+};
 addLootButton.addEventListener("click", addLoot)
+splitButton.addEventListener("click", splitloot)
