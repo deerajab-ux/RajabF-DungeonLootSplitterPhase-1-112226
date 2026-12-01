@@ -64,19 +64,19 @@ function renderLoot()
 }
 function splitloot()
 {
-    const party = numbers(partyMembers.value);
+    const party = Number(partyMembers.value);
     let totalValue = 0;
     
 
-    if (partyMembers.value === "" || isnan(party) )
+    if (partyMembers.value === "" || isNaN(party))
     {
         splitMessage.innerHTML = "you need to enter a number of party members";
     }
-    else if (!Number.isInteger(members))
+    else if (!Number.isInteger(party))
     {
         splitMessage.innerHTML = "you need to enter a whole number";
     }
-    else if (members < 1)
+    else if (party < 1)
     {
         splitMessage.innerHTML = "Must be atleast more then 1 party member";
     }
@@ -92,7 +92,7 @@ function splitloot()
         }
         splitMessage.innerHTML = "";
         total.innerHTML = totalvalue.toFixed(2);
-        lootPerMember.innerHTML = (totalValue / members).toFixed(2);
+        lootPerMember.innerHTML = (totalValue / party).toFixed(2);
 
 
 
