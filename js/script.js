@@ -91,7 +91,7 @@ function splitloot()
             totalValue += loot[i].value;
         }
         splitMessage.innerHTML = "";
-        total.innerHTML = totalvalue.toFixed(2);
+        total.innerHTML = totalValue.toFixed(2);
         lootPerMember.innerHTML = (totalValue / party).toFixed(2);
 
 
