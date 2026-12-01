@@ -8,11 +8,13 @@ const lootNumber = document.getElementById("lootValue");
 
 const addLootButton = document.getElementById("addlootButton");
 
-const splitButton = document.getElementById("splitButton")
+const splitButton = document.getElementById("splitButton");
 
 const validationMessage = document.getElementById("validationMessage");
 
-const splitMessage = document.getElementById("splitMessage")
+const splitMessage = document.getElementById("splitMessage");
+
+const lootPerMember = document.getElementById("lootPerMember");
 
 const list = document.getElementById("list");
 
@@ -62,8 +64,8 @@ function renderLoot()
 }
 function splitloot()
 {
-    const party = numbers(partyMember.value)
-    let totalvalue = 0;
+    const party = numbers(partyMembers.value);
+    let totalValue = 0;
     
 
     if (partyMembers.value === "" || isnan(party) )
@@ -76,11 +78,11 @@ function splitloot()
     }
     else if (members < 1)
     {
-        splitMessage.innerHTML = "Must be atleast more then 1 partymember";
+        splitMessage.innerHTML = "Must be atleast more then 1 party member";
     }
-    else if (loot.length == 0)
+    else if (loot.length === 0)
     {
-        splitMessage.innerHTML = "You must add loot to split it for the party"
+        splitMessage.innerHTML = "You must add loot to split it for the party";
     }
     else 
     { 
@@ -89,6 +91,7 @@ function splitloot()
             totalValue += loot[i].value;
         }
         splitMessage.innerHTML = "";
+        total.innerHTML = totalvalue.toFixed(2);
         lootPerMember.innerHTML = (totalValue / party).toFixed(2);
 
 
