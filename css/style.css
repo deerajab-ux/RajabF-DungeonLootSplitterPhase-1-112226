@@ -5,17 +5,17 @@
 
 body {
     color: black;
-    background-color: tomato;
+    background-color: #7e7eff;
 }
 
 header {
-    color: black;
+    color: #871080;
     padding: 1rem;
 }
 
 h1 {
     font-family: 'Courier New', Courier, monospace;
-    color: goldenrod;
+    color: #ffbf6d;
     letter-spacing: 2px;
 }
 
@@ -25,8 +25,8 @@ main {
 
 .panel {
     color: black;
-    background-color: mediumvioletred;
-    border: 2px solid sandybrown;
+    background-color: #871080;
+    border: 2px solid #ffbf6d;
     border-radius: 8px;
     padding: 1rem;
 }
